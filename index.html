@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hostel Expense Splitter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Top bar -->
+    <nav>
+      <h1>Hostel Expense Splitter</h1>
+      <button class="link" onclick="resetAll()">Reset</button>
+    </nav>
+
+    <!-- Hero: total and key numbers -->
+    <section class="hero">
+      <p class="label">Total spent</p>
+      <div class="big" id="totalBox">₹0</div>
+      <dl class="facts">
+        <div><dt>Friends</dt><dd id="countBox">0</dd></div>
+        <div><dt>Each pays</dt><dd id="shareBox">₹0</dd></div>
+        <div><dt>Expenses</dt><dd id="expBox">0</dd></div>
+      </dl>
+    </section>
+
+    <div class="grid">
+
+      <!-- Left: inputs -->
+      <aside>
+        <h2><span>01</span>Friends</h2>
+        <div class="row">
+          <input id="name" placeholder="Add a friend" autocomplete="off">
+          <button id="addFriendBtn" onclick="addFriend()">Add</button>
+        </div>
+        <div id="friendList" class="chips"></div>
+
+        <h2><span>02</span>New expense</h2>
+        <label class="label" for="payer">Paid by</label>
+        <select id="payer"></select>
+        <label class="label" for="item">For</label>
+        <input id="item" placeholder="Dinner, auto, groceries" autocomplete="off">
+        <label class="label" for="amount">Amount</label>
+        <div class="row">
+          <input id="amount" type="number" min="0" placeholder="0">
+          <button id="addExpenseBtn" onclick="addExpense()">Add</button>
+        </div>
+      </aside>
+
+      <!-- Right: results -->
+      <section>
+        <h2><span>03</span>Balances</h2>
+        <div id="result"></div>
+
+        <h2><span>04</span>Settle up</h2>
+        <div id="settle"></div>
+
+        <h2><span>05</span>Expenses</h2>
+        <ul id="list"></ul>
+      </section>
+    </div>
+
+    <footer>Built with HTML, CSS and JavaScript. Your data stays in this browser.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
